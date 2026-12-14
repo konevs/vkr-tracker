@@ -94,3 +94,13 @@ def test_full_process(passed, grade, final):
     response = act(thesis_id, action, "system")
     assert response.json()["status"] == final
     assert len(client.get(f"{URL}/{thesis_id}/history").json()) == 6
+
+
+def test_list_filter_by_status():
+    thesis_id = create_thesis()["id"]
+    assert act(thesis_id, "withdraw", "student").status_code == 200
+
+    response = client.get(URL, params={"status": "withdrawn", "limit": 100})
+    assert response.status_code == 200
+    items = {item["id"]: item for item in response.json()["items"]}
+    assert items[thesis_id]["status"] == "withdrawn"
