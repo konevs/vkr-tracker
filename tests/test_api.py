@@ -103,4 +103,4 @@ def test_list_filter_by_status():
     response = client.get(URL, params={"status": "withdrawn", "limit": 100})
     assert response.status_code == 200
     items = {item["id"]: item for item in response.json()["items"]}
-    assert items[thesis_id]["status"] == "draft"
+    assert items[thesis_id]["status"] == "withdrawn"
